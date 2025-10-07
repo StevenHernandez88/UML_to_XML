@@ -31,17 +31,26 @@ function generateElementInstance(
   const indentStr = ' '.repeat(indent);
   const lines: string[] = [];
 
+  // generar atributos id o idref
+  const idAttr =
+    elementName.startsWith('ap')
+      ? ` point="ref-${elementName}-${Math.floor(Math.random() * 1000)}"`
+      : ` id="${elementName}-${Math.floor(Math.random() * 1000)}"`;
+
+  // caso empty
   if (content === 'EMPTY') {
-    lines.push(`${indentStr}<${elementName}/>`);
+    lines.push(`${indentStr}<${elementName}${idAttr}/>`);
     return lines.join('\n');
   }
 
+  // caso de texto pcdata
   if (content === '#PCDATA') {
-    lines.push(`${indentStr}<${elementName}>Sample Data</${elementName}>`);
+    lines.push(`${indentStr}<${elementName}${idAttr}>Sample Data</${elementName}>`);
     return lines.join('\n');
   }
 
-  lines.push(`${indentStr}<${elementName}>`);
+  // caso cuando el elemento es compuesto
+  lines.push(`${indentStr}<${elementName}${idAttr}>`);
 
   const childElements = parseContentModel(content);
   childElements.forEach(child => {
@@ -62,7 +71,9 @@ function generateElementInstance(
   return lines.join('\n');
 }
 
-function parseContentModel(content: string): Array<{ name: string; isOptional: boolean; isMultiple: boolean }> {
+function parseContentModel(
+  content: string
+): Array<{ name: string; isOptional: boolean; isMultiple: boolean }> {
   const elements: Array<{ name: string; isOptional: boolean; isMultiple: boolean }> = [];
 
   const parts = content.split(/[,|]/).map(p => p.trim());

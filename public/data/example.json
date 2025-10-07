@@ -1,0 +1,75 @@
+{
+  "classes": [
+    {
+      "id": "class-1",
+      "name": "Dueno",
+      "attributes": [
+        { "id": "attr-1", "name": "nombre", "type": "String" },
+        { "id": "attr-2", "name": "telefono", "type": "String" }
+      ],
+      "isAbstract": false,
+      "x": 150,
+      "y": 150
+    },
+    {
+      "id": "class-2",
+      "name": "Direccion",
+      "attributes": [
+        { "id": "attr-3", "name": "calle", "type": "String" },
+        { "id": "attr-4", "name": "ciudad", "type": "String" }
+      ],
+      "isAbstract": false,
+      "x": 450,
+      "y": 120
+    },
+    {
+      "id": "class-3",
+      "name": "Animal",
+      "attributes": [
+        { "id": "attr-5", "name": "nombreAnimal", "type": "String" },
+        { "id": "attr-6", "name": "edad", "type": "Integer" }
+      ],
+      "isAbstract": true,
+      "x": 400,
+      "y": 350
+    },
+    {
+      "id": "class-4",
+      "name": "Perro",
+      "attributes": [
+        { "id": "attr-7", "name": "raza", "type": "String" }
+      ],
+      "isAbstract": false,
+      "x": 250,
+      "y": 550
+    },
+    {
+      "id": "class-5",
+      "name": "Gato",
+      "attributes": [
+        { "id": "attr-8", "name": "color", "type": "String" }
+      ],
+      "isAbstract": false,
+      "x": 550,
+      "y": 550
+    },
+    {
+      "id": "class-6",
+      "name": "Veterinario",
+      "attributes": [
+        { "id": "attr-9", "name": "nombreVet", "type": "String" },
+        { "id": "attr-10", "name": "registro", "type": "String" }
+      ],
+      "isAbstract": false,
+      "x": 700,
+      "y": 300
+    }
+  ],
+  "relations": [
+    { "id": "rel-1", "sourceId": "class-1", "targetId": "class-2", "multiplicity": "1", "type": "association" },
+    { "id": "rel-2", "sourceId": "class-1", "targetId": "class-3", "multiplicity": "1..*", "type": "association" },
+    { "id": "rel-3", "sourceId": "class-3", "targetId": "class-6", "multiplicity": "0..1", "type": "association" },
+    { "id": "rel-4", "sourceId": "class-3", "targetId": "class-4", "multiplicity": "1", "type": "inheritance" },
+    { "id": "rel-5", "sourceId": "class-3", "targetId": "class-5", "multiplicity": "1", "type": "inheritance" }
+  ]
+}
